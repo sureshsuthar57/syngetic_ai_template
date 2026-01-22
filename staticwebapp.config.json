@@ -1,0 +1,23 @@
+{
+  "routes": [
+    { "route": "/*", "allowedRoles": ["authenticated","anonymous"] }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/images/*",
+      "/css/*",
+      "/js/*",
+      "/api/*"
+    ]
+  },
+  "responseOverrides": {
+    "401": {
+      "statusCode": 302,
+      "redirect": "/.auth/login/google"
+    }
+  },
+  "platform": {
+    "apiRuntime": "node:20"
+  }
+}

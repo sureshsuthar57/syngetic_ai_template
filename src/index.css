@@ -1,0 +1,1340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  /* Light mode (now secondary) */
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217.2 91.2% 59.8%;
+
+    /* Custom design tokens */
+    --primary-gradient: linear-gradient(
+      135deg,
+      hsl(217.2 91.2% 59.8%),
+      hsl(262.1 83.3% 57.8%)
+    );
+    --hero-gradient: linear-gradient(
+      135deg,
+      hsl(217.2 91.2% 59.8%) 0%,
+      hsl(262.1 83.3% 57.8%) 100%
+    );
+    --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Dark mode (now default) - Dark blue/purple theme */
+  .dark,
+  :root {
+    --background: 231 84% 8%;
+    --foreground: 220 40% 95%;
+
+    --card: 235 50% 12%;
+    --card-foreground: 220 40% 95%;
+
+    --popover: 235 50% 12%;
+    --popover-foreground: 220 40% 95%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 220 40% 98%;
+
+    --secondary: 240 30% 18%;
+    --secondary-foreground: 220 40% 90%;
+
+    --muted: 240 25% 15%;
+    --muted-foreground: 220 20% 65%;
+
+    --accent: 245 40% 22%;
+    --accent-foreground: 220 40% 95%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 220 40% 98%;
+
+    --border: 240 25% 20%;
+    --input: 240 25% 20%;
+    --ring: 262 83% 58%;
+
+    /* Dark theme gradients */
+    --primary-gradient: linear-gradient(
+      135deg,
+      hsl(262 83% 58%),
+      hsl(245 75% 65%)
+    );
+    --hero-gradient: linear-gradient(
+      135deg,
+      hsl(231 84% 8%) 0%,
+      hsl(240 30% 18%) 100%
+    );
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4),
+      0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.5),
+      0 10px 10px -5px rgba(0, 0, 0, 0.3);
+
+    --sidebar-background: 235 50% 10%;
+    --sidebar-foreground: 220 40% 90%;
+    --sidebar-primary: 262 83% 58%;
+    --sidebar-primary-foreground: 220 40% 98%;
+    --sidebar-accent: 240 30% 18%;
+    --sidebar-accent-foreground: 220 40% 90%;
+    --sidebar-border: 240 25% 20%;
+    --sidebar-ring: 262 83% 58%;
+
+    /* Enhanced transition variables for ultra-smooth animations */
+    --transition-instant: 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slower: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Override for explicit light mode */
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217.2 91.2% 59.8%;
+    --primary-gradient: linear-gradient(
+      135deg,
+      hsl(217.2 91.2% 59.8%),
+      hsl(262.1 83.3% 57.8%)
+    );
+    --hero-gradient: linear-gradient(
+      135deg,
+      hsl(217.2 91.2% 59.8%) 0%,
+      hsl(262.1 83.3% 57.8%) 100%
+    );
+    --card-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --card-shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Global smooth transitions for all interactive elements */
+  button,
+  a,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    transition: all var(--transition-base) var(--ease-smooth);
+  }
+
+  /* Enhanced focus states */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    transition: outline-offset var(--transition-fast) var(--ease-smooth);
+  }
+
+  /* Smooth hover states */
+  button:hover,
+  a:hover,
+  [role="button"]:hover {
+    transform: translateY(-1px);
+    transition: all var(--transition-fast) var(--ease-elastic);
+  }
+
+  button:active,
+  a:active,
+  [role="button"]:active {
+    transform: translateY(0);
+    transition: all var(--transition-instant);
+  }
+}
+
+@layer utilities {
+  /* Animation classes */
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  .animation-delay-1000 {
+    animation-delay: 1s;
+  }
+
+  .animation-delay-3000 {
+    animation-delay: 3s;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+  }
+
+  /* Enhanced smooth animations for 404 and global use */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(-15px) scale(1.05);
+      opacity: 1;
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+      filter: brightness(1);
+    }
+    50% {
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.9),
+        0 0 80px rgba(168, 85, 247, 0.5);
+      filter: brightness(1.2);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Empty state animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up-delay {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    50% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up-delay-2 {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    66% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-slide-up-delay {
+    animation: slide-up-delay 0.8s ease-out;
+  }
+
+  .animate-slide-up-delay-2 {
+    animation: slide-up-delay-2 1s ease-out;
+  }
+
+  /* AI Thinking Animation */
+  @keyframes blink {
+    0%,
+    90%,
+    100% {
+      opacity: 1;
+    }
+
+    95% {
+      opacity: 0;
+    }
+  }
+
+  .animate-blink {
+    animation: blink 2s infinite;
+  }
+
+  @keyframes progress {
+    0% {
+      width: 0%;
+    }
+
+    50% {
+      width: 70%;
+    }
+
+    100% {
+      width: 100%;
+    }
+  }
+
+  .animate-progress {
+    animation: progress 3s ease-in-out infinite;
+  }
+
+  /* Modern Scrollbar Styles */
+  .scrollbar-modern::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5);
+  }
+
+  /* Firefox */
+  .scrollbar-modern {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+  }
+
+  /* Radix ScrollArea styling for scrollbar-modern consistency */
+  .scrollbar-modern [data-radix-scroll-area-scrollbar] {
+    width: 6px !important;
+    background: transparent !important;
+  }
+
+  .scrollbar-modern
+    [data-radix-scroll-area-scrollbar][data-orientation="vertical"] {
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 6px !important;
+  }
+
+  .scrollbar-modern [data-radix-scroll-area-thumb] {
+    background: rgba(156, 163, 175, 0.3) !important;
+    border-radius: 3px !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .scrollbar-modern [data-radix-scroll-area-thumb]:hover {
+    background: rgba(156, 163, 175, 0.5) !important;
+  }
+
+  /* Ensure hover effects work on Radix ScrollArea */
+  .scrollbar-modern
+    [data-radix-scroll-area-scrollbar]:hover
+    [data-radix-scroll-area-thumb] {
+    background: rgba(156, 163, 175, 0.5) !important;
+  }
+
+  /* Ensure proper spacing for scroll areas */
+  .scrollbar-modern [data-radix-scroll-area-viewport] {
+    scroll-behavior: smooth;
+    padding-bottom: 24px !important;
+  }
+
+  /* Hide scrollbar when not needed */
+  .scrollbar-auto::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+  }
+
+  .scrollbar-auto {
+    scrollbar-width: none;
+  }
+
+  /* Line clamp utilities for text truncation */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Workflow Logs Modal Animations - Enhanced */
+  .workflow-modal-enter {
+    opacity: 0;
+    transform: scale(0.92) translateY(-20px);
+  }
+
+  .workflow-modal-enter-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .workflow-modal-exit {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .workflow-modal-exit-active {
+    opacity: 0;
+    transform: scale(0.92) translateY(-20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Event expansion animations - Enhanced */
+  .event-expand-enter {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .event-expand-enter-active {
+    max-height: 500px;
+    opacity: 1;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .event-expand-exit {
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  .event-expand-exit-active {
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* JSON Viewer Styles */
+  .json-viewer {
+    font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .json-viewer .json-key {
+    color: #0366d6;
+    font-weight: 600;
+  }
+
+  .json-viewer .json-string {
+    color: #22863a;
+  }
+
+  .json-viewer .json-number {
+    color: #005cc5;
+  }
+
+  .json-viewer .json-boolean {
+    color: #d73a49;
+  }
+
+  .json-viewer .json-null {
+    color: #6a737d;
+  }
+
+  .json-viewer .json-array {
+    color: #6f42c1;
+  }
+
+  .json-viewer .json-object {
+    color: #e36209;
+  }
+
+  /* Dark mode JSON colors */
+  .dark .json-viewer .json-key {
+    color: #79c0ff;
+  }
+
+  .dark .json-viewer .json-string {
+    color: #a5d6ff;
+  }
+
+  .dark .json-viewer .json-number {
+    color: #79c0ff;
+  }
+
+  .dark .json-viewer .json-boolean {
+    color: #ff7b72;
+  }
+
+  .dark .json-viewer .json-null {
+    color: #8b949e;
+  }
+
+  .dark .json-viewer .json-array {
+    color: #d2a8ff;
+  }
+
+  .dark .json-viewer .json-object {
+    color: #ffa657;
+  }
+
+  /* Workflow button hover effects - Enhanced */
+  .workflow-btn-hover {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .workflow-btn-hover:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.2),
+      0 10px 15px -5px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Node icon animations - Enhanced */
+  .node-icon {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .node-icon:hover {
+    transform: scale(1.15) rotate(5deg);
+    filter: brightness(1.2);
+  }
+
+  /* Scrollbar styling for workflow logs */
+
+  /* Full screen modal animations - Enhanced */
+  .fullscreen-modal-enter {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  .fullscreen-modal-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .fullscreen-modal-exit {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .fullscreen-modal-exit-active {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* HTML Table Styles for MessageContent */
+  .html-content {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+  }
+
+  .html-content table {
+    border-collapse: collapse;
+    width: 100%; /* Force table to fill container width */
+    min-width: 700px; /* Prevent table from squashing on small screens, triggers scrollbar */
+    margin: 1rem 0;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    table-layout: auto; /* Columns size to content */
+    display: table;
+  }
+
+  .html-content th {
+    background-color: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    white-space: normal; /* Allow wrapping to fit small screens */
+    font-size: 0.75rem;
+    word-wrap: break-word;
+    vertical-align: bottom; /* Bottom align headers for better look when wrapped */
+    min-width: 85px; /* Ensure roughly 8-10 characters are always visible */
+  }
+
+  .html-content td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.5rem 0.75rem;
+    color: hsl(var(--foreground));
+    white-space: normal; /* Allow wrapping to fit small screens */
+    font-size: 0.75rem;
+    word-wrap: break-word;
+    min-width: 85px; /* Ensure roughly 8-10 characters are always visible */
+  }
+
+  /* Keep headers single line if possible, but allow wrap if needed */
+  /* Removed nowrap to allow headers to wrap on all screen sizes as requested */
+
+  /* Right-align numeric columns (last few) */
+  .html-content td:nth-last-child(-n + 3),
+  .html-content th:nth-last-child(-n + 3) {
+    text-align: right;
+  }
+
+  /* Keep numeric values on one line, but allow headers to wrap */
+  .html-content td:nth-last-child(-n + 3) {
+    white-space: nowrap;
+  }
+
+  /* Allow text wrapping for very long content if needed */
+  .html-content td[data-wrap="true"],
+  .html-content th[data-wrap="true"] {
+    white-space: normal;
+    word-wrap: break-word;
+    text-overflow: clip;
+  }
+
+  /* Allow text wrapping for very long cell content if needed */
+  .html-content td[data-wrap="true"],
+  .html-content th[data-wrap="true"] {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .html-content tr:nth-child(even) {
+    background-color: hsl(var(--muted) / 0.5);
+  }
+
+  .html-content tr:hover {
+    background-color: hsl(var(--accent));
+  }
+
+  .html-content tr:hover td {
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* Chat message content - no horizontal scrolling by default */
+  .message-content {
+    min-width: 0;
+    word-wrap: break-word;
+    word-break: break-word;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .message-content .html-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .message-content .html-content table {
+    width: 100%; /* Fit container width */
+    max-width: 100%; /* Don't exceed container */
+  }
+
+  .message-content .chart-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Message containers - no horizontal scrolling by default */
+  .chat-message-container {
+    min-width: 0;
+    word-wrap: break-word;
+  }
+
+  /* Ensure content fits within container */
+  .message-content * {
+    max-width: 100%;
+  }
+
+  .message-content pre,
+  .message-content code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .message-content img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Scrollbar styling for horizontal scroll in messages */
+  .message-content::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .message-content::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  .message-content::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  .message-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5);
+  }
+
+  /* Firefox */
+  .message-content {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+  }
+
+  /* Scrollbar styling for HTML content (tables) */
+  .html-content::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .html-content::-webkit-scrollbar-track {
+    background: hsl(var(--muted) / 0.3);
+    border-radius: 4px;
+  }
+
+  .html-content::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+
+  .html-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.7);
+  }
+
+  /* Firefox scrollbar for HTML content */
+  .html-content {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) hsl(var(--muted) / 0.3);
+  }
+
+  /* User message positioning and visibility */
+  .user-message-container {
+    max-width: 60% !important;
+    min-width: 45% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    border: 2px solid hsl(var(--primary)) !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* User message wrapper - ensure proper spacing */
+  .flex.items-start.space-x-2.flex-row-reverse.space-x-reverse {
+    max-width: 40% !important;
+    min-width: 45% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    gap: 0.5rem !important;
+    /* Add space between avatar and message */
+  }
+
+  /* Ensure user message has consistent spacing like AI messages */
+  .user-message-wrapper {
+    max-width: 60% !important;
+    min-width: 45% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+  }
+
+  /* AI message max width to leave space on right */
+  .ai-message-container {
+    max-width: 85% !important;
+    min-width: 40% !important;
+    width: auto !important;
+    padding: 0.75rem 1.5rem 0.75rem 0.75rem !important;
+    /* More right padding */
+  }
+
+  /* Allow AI message to expand to full width when containing HTML content (tables) or charts */
+  .ai-message-container:has(.html-content),
+  .ai-message-container:has(.chart-content) {
+    max-width: 98% !important;
+    width: 100% !important;
+  }
+
+  /* AI message wrapper */
+  .flex.items-start.space-x-2:not(.flex-row-reverse) {
+    max-width: 98% !important;
+    min-width: 40% !important;
+    width: auto !important;
+  }
+
+  /* Allow AI wrapper to expand when containing HTML content or charts */
+  .flex.items-start.space-x-2:not(.flex-row-reverse):has(.html-content),
+  .flex.items-start.space-x-2:not(.flex-row-reverse):has(.chart-content) {
+    max-width: 98% !important;
+    width: 100% !important;
+  }
+
+  /* Ensure consistent width usage for all messages */
+  .chat-message-container {
+    width: auto !important;
+    flex: 0 1 auto !important;
+  }
+
+  /* Force messages to use available space within constraints */
+  .message-content {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Ensure proper spacing between messages */
+  .chat-message-spacing {
+    margin-bottom: 1rem;
+  }
+
+  /* Text alignment for regular text content */
+  .message-content p,
+  .message-content div:not(.html-content):not(pre):not(code) {
+    text-align: left;
+  }
+
+  /* Ensure code blocks, pre, or HTML content are left-aligned */
+  .message-content pre,
+  .message-content code,
+  .message-content .html-content {
+    text-align: left;
+  }
+
+  /* Ensure user messages are always visible and properly positioned */
+  .justify-end {
+    display: flex !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+
+  .justify-end .user-message-wrapper {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    max-width: 60% !important;
+    min-width: 30% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    position: relative !important;
+  }
+
+  /* Ensure user messages stay within chat bounds */
+  .chat-message-spacing {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Ensure user message containers are always visible */
+  .user-message-container {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  /* Fix for long content in user messages */
+  .user-message-container .message-content {
+    overflow-y: visible !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Prevent horizontal scrolling in chat message areas */
+  .overflow-x-hidden {
+    overflow-x: hidden !important;
+  }
+
+  /* Message containers - no horizontal scrolling by default */
+  .chat-message-container {
+    overflow-y: visible !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: block !important;
+    position: relative !important;
+  }
+
+  /* Message content - no horizontal scrolling by default */
+  .message-content {
+    min-width: 0 !important;
+  }
+
+  /* AI message containers - no horizontal scrolling by default */
+  .ai-message-container {
+    overflow-y: visible !important;
+  }
+
+  /* User message containers - no horizontal scrolling by default */
+  .user-message-container {
+    overflow-y: visible !important;
+  }
+
+  /* Ensure proper spacing for both routes */
+  .space-y-4 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  /* HTML content gets horizontal scrolling when table is wider than container */
+  .chat-message-container .html-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch !important;
+    display: block !important;
+  }
+
+  .chat-message-container .html-content table {
+    width: 100% !important; /* Force fill container */
+    min-width: 700px !important; /* Prevent squashing */
+    max-width: none !important; /* Allow overflow if needed */
+    display: table !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+
+  /* Chart content gets full width like HTML content */
+  .chat-message-container .chart-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    display: block !important;
+  }
+
+  /* Message containers with HTML content - allow horizontal scrolling */
+  .chat-message-container:has(.html-content) {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  /* Message containers with chart content - allow full width */
+  .chat-message-container:has(.chart-content) {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  /* Ensure scrollbars are visible for message containers */
+  .chat-message-container::-webkit-scrollbar {
+    height: 6px !important;
+  }
+
+  .chat-message-container::-webkit-scrollbar-track {
+    background: transparent !important;
+    border-radius: 3px !important;
+  }
+
+  .chat-message-container::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.3) !important;
+    border-radius: 3px !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .chat-message-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.5) !important;
+  }
+
+  /* Firefox scrollbar for message containers */
+  .chat-message-container {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent !important;
+  }
+
+  /* Scrollbar styling for HTML content in chat messages */
+  .chat-message-container .html-content::-webkit-scrollbar {
+    height: 8px !important;
+  }
+
+  .chat-message-container .html-content::-webkit-scrollbar-track {
+    background: hsl(var(--muted) / 0.3) !important;
+    border-radius: 4px !important;
+  }
+
+  .chat-message-container .html-content::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5) !important;
+    border-radius: 4px !important;
+    transition: background 0.2s ease !important;
+  }
+
+  .chat-message-container .html-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.7) !important;
+  }
+
+  /* Firefox scrollbar for HTML content in chat messages */
+  .chat-message-container .html-content {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(156, 163, 175, 0.5) hsl(var(--muted) / 0.3) !important;
+  }
+
+  /* Better spacing for AI message content */
+  .ai-message-container .message-content {
+    /* padding-right: 0.25rem !important; */
+  }
+
+  /* Ensure proper spacing for text content in AI messages */
+  .ai-message-container p,
+  .ai-message-container div:not(.html-content):not(pre):not(code) {
+    /* margin-right: 0.25rem !important; */
+  }
+
+  /* Additional spacing for AI message text */
+  .ai-message-container {
+    box-sizing: border-box !important;
+  }
+}
+
+/* Sign Up Form Font */
+
+/**
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/Mona-Sans-Regular.woff2") format("woff2"),
+    url("/fonts/Mona-Sans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/Mona-Sans-Medium.woff2") format("woff2"),
+    url("/fonts/Mona-Sans-Medium.woff") format("woff");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/Mona-Sans-SemiBold.woff2") format("woff2"),
+    url("/fonts/Mona-Sans-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/Mona-Sans-Bold.woff2") format("woff2"),
+    url("/fonts/Mona-Sans-Bold.woff") format("woff");
+  font-weight: 700;
+}
+
+.signup-button {
+  background: linear-gradient(90deg, #9133ea 0%, #2962eb 100%);
+}
+
+.signup-card {
+  background: #0f1724;
+  border-radius: 40px;
+  padding: 40px 48px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+
+  box-shadow: inset 7px -6px 30px #00000052;
+}
+
+.signup-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  padding: 1px; 
+
+  background: linear-gradient(
+    76.27deg,
+    #cc51d6 -2.26%,
+    rgba(90, 104, 232, 0.6) 28.13%,
+    #e1b1ff 53.17%
+  );
+
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+.logo-glow-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-glow {
+  position: absolute;
+  width: 202px; 
+  height: 101px; 
+  background: #4affff;
+  filter: blur(400px); 
+  opacity: 0.9; 
+  z-index: 0;
+}
+
+.logo-glow-wrapper img {
+  position: relative;
+  z-index: 1;
+}
+
+**/
+
+.html-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  word-wrap: break-word !important;
+}
+
+.html-content th,
+.html-content td {
+  padding: 10px !important;
+  /* border: 1px solid #ccc !important; */
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+.html-content {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+/* Remove Off set colour  */
+
+.no-ring-offset {
+  --tw-ring-offset-color: transparent !important;
+  --tw-ring-offset-width: 0px !important;
+}
+
+/* Custom scrollbar for workflow notes textarea - minimal line style */
+.workflow-note-textarea::-webkit-scrollbar {
+  width: 6px;
+  
+}
+
+.workflow-note-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workflow-note-textarea::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+/* Show scrollbar on hover */
+.workflow-note-textarea:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.workflow-note-textarea:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Remove scrollbar buttons (arrows) */
+.workflow-note-textarea::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Firefox scrollbar for workflow notes textarea - show on hover */
+.workflow-note-textarea {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s ease;
+}
+
+.workflow-note-textarea:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
+}

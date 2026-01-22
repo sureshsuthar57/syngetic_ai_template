@@ -1,0 +1,103 @@
+/**
+ * Connector Line Animations
+ * CSS animations for flowing connector lines
+ */
+
+@keyframes connector-flow {
+    0% {
+        stroke-dashoffset: 20;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes connector-flow-reverse {
+    0% {
+        stroke-dashoffset: 0;
+    }
+
+    100% {
+        stroke-dashoffset: 20;
+    }
+}
+
+.connector-flowing {
+    stroke-dasharray: 5 5;
+    animation: connector-flow 1s linear infinite;
+}
+
+.connector-flowing-directional {
+    stroke-dasharray: 5 5;
+    animation: connector-flow 1s linear infinite;
+    /* Ensure flow goes from source to destination */
+    stroke-dashoffset: 0;
+}
+
+/* Ensure smooth transitions for all connector line properties */
+.connector-line {
+    transition: stroke-width 0.1s ease-in-out, stroke 0.1s ease-in-out;
+}
+
+/**
+ * Node Border Animations
+ * CSS animations for flowing node borders
+ */
+
+@keyframes border-flow {
+    0% {
+        stroke-dashoffset: 0;
+    }
+
+    100% {
+        stroke-dashoffset: 40;
+    }
+}
+
+@keyframes border-flow-reverse {
+    0% {
+        stroke-dashoffset: 40;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.node-border-flowing {
+    stroke-dasharray: 10 10;
+    animation: border-flow 2s linear infinite;
+}
+
+.node-border-flowing-selected {
+    stroke-dasharray: 8 8;
+    animation: border-flow 1.5s linear infinite;
+}
+
+/* Gradient definitions for flowing borders */
+.node-gradient-active {
+    background: linear-gradient(45deg, #8b5cf6, #3b82f6, #06b6d4, #10b981, #f59e0b, #ef4444, #8b5cf6);
+    background-size: 400% 400%;
+    animation: gradient-flow 3s ease infinite;
+}
+
+.node-gradient-selected {
+    background: linear-gradient(45deg, #3b82f6, #1d4ed8, #3b82f6);
+    background-size: 200% 200%;
+    animation: gradient-flow 2s ease infinite;
+}
+
+@keyframes gradient-flow {
+    0% {
+        background-position: 0 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0 50%;
+    }
+}

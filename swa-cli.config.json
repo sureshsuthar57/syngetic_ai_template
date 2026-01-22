@@ -1,0 +1,14 @@
+{
+    "$schema": "https://aka.ms/azure/static-web-apps-cli/schema",
+    "configurations": {
+        "cynthetix": {
+            "appLocation": ".",
+            "outputLocation": "dist",
+            "appBuildCommand": "npm run build",
+            "run": "npm start",
+            "appDevserverUrl": "http://localhost:4200",
+            "appName": "cynthetix-react",
+            "resourceGroup": "Cynthetix"
+        }
+    }
+}
